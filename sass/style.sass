@@ -1,0 +1,562 @@
+$color-primary: #1E567F          // Основной — насыщенный сине-голубой (для заголовков, логотипа)
+$color-accent: #2A9DCC           // Акцентный — яркий голубой (для кнопок, ховеров, маркеров)
+$color-bg-light: #F5FAFF         // Фон сайта — очень светлый голубоватый оттенок
+$color-bg-section: #FFFFFF       // Фон карточек — чисто белый
+$color-text: #2D3748             // Основной текст — тёмно-серый (лучше читается, чем чёрный)
+$color-text-secondary: #4A5568   // Второстепенный текст
+$color-border: #E2E8F0
+$color-shadow: rgba(26, 98, 156, 0.08)
+// Шрифты
+$font-heading: 'Poppins', sans-serif
+$font-main: 'Open Sans', sans-serif
+
+// Размеры
+$container-width: 1200px
+$breakpoint-tablet: 992px
+$breakpoint-mobile: 768px
+$transition: 0.25s ease
+
+// ======================
+// Базовые стили
+// ======================
+
+*
+  margin: 0
+  padding: 0
+  box-sizing: border-box
+
+body
+  font-family: $font-main
+  font-size: 1rem
+  line-height: 1.6
+  color: $color-text
+  background-color: $color-bg-light
+  -webkit-font-smoothing: antialiased
+
+.container
+  max-width: $container-width
+  margin: 0 auto
+  padding: 0 24px
+  @media (max-width: $breakpoint-mobile)
+    padding: 0 16px
+
+// ======================
+// Кнопка (общий компонент)
+// ======================
+
+.btn
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  padding: 14px 32px
+  background-color: $color-accent
+  color: white
+  font-weight: 600
+  font-size: 1.05rem
+  text-decoration: none
+  border: none
+  border-radius: 8px
+  cursor: pointer
+  transition: all $transition
+  &:hover
+    background-color: darken($color-accent, 10%)
+    transform: translateY(-2px)
+    box-shadow: 0 6px 16px rgba($color-accent, 0.25)
+  @media (max-width: $breakpoint-mobile)
+    width: 100%
+    font-size: 1rem
+
+// ======================
+// Шапка — лёгкая и горизонтальная
+// ======================
+
+.header
+  padding: 16px 0
+  background: white
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05)
+  position: relative
+  z-index: 100
+
+  &--mobile-open
+    .header__burger
+      span
+        &:nth-child(1)
+          transform: translateY(7px) rotate(55deg)
+        &:nth-child(2)
+          opacity: 0
+        &:nth-child(3)
+          transform: translateY(-10px) rotate(-55deg)
+    .header__mobile-menu
+      opacity: 1
+      visibility: visible
+      transform: translateY(0)
+
+  &__container
+    display: flex
+    align-items: center
+    justify-content: space-between
+    max-width: 1200px
+    margin: 0 auto
+    padding: 0 24px
+    gap: 24px
+
+  &__logo
+    display: flex
+    align-items: center
+    gap: 12px
+    img
+      height: 40px
+    &-school-name
+      font-family: $font-heading
+      font-weight: 700
+      font-size: 1.2rem
+      color: $color-primary
+
+  // Горизонтальное меню
+  &__nav
+    @media (max-width: $breakpoint-mobile)
+      display: none
+
+  &__menu
+    display: flex
+    list-style: none
+    margin: 0
+    padding: 0
+    gap: 28px
+
+  &__menu-link
+    text-decoration: none
+    color: $color-text
+    font-weight: 600
+    font-size: 1.05rem
+    position: relative
+    transition: color $transition
+    &:hover
+      color: $color-accent
+
+  &__contact
+    display: flex
+    align-items: center
+    gap: 10px
+    img
+      width: 20px
+      height: 20px
+      opacity: 0.85
+    &-phone
+      color: $color-primary
+      text-decoration: none
+      font-weight: 600
+      font-size: 1.05rem
+      &:hover
+        color: $color-accent
+
+  // Бургер
+  &__burger
+    display: none
+    flex-direction: column
+    justify-content: space-between
+    width: 28px
+    height: 20px
+    background: none
+    border: none
+    cursor: pointer
+    padding: 0
+    @media (max-width: $breakpoint-mobile)
+      display: flex
+    span
+      width: 100%
+      height: 2px
+      background-color: $color-primary
+      border-radius: 2px
+      transition: all 0.3s ease
+
+  // Мобильное меню
+  &__mobile-menu
+    position: absolute
+    top: 100%
+    left: 0
+    right: 0
+    background: white
+    padding: 20px 0
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1)
+    opacity: 0
+    visibility: hidden
+    transform: translateY(-10px)
+    transition: all 0.3s ease
+    display: flex
+    flex-direction: column
+    gap: 16px
+    @media (min-width: $breakpoint-mobile + 1)
+      display: none
+
+  &__mobile-link
+    display: block
+    padding: 12px 24px
+    color: $color-primary
+    text-decoration: none
+    font-weight: 600
+    font-size: 1.2rem
+    transition: color $transition
+    &:hover
+      color: $color-accent
+// ======================
+// Общие стили секций
+// ======================
+
+%section-base
+  padding: 80px 0
+  background: $color-bg-light
+  @media (max-width: $breakpoint-mobile)
+    padding: 50px 0
+
+%section-title
+  font-family: $font-heading
+  font-weight: 700
+  color: $color-primary
+  text-align: center
+  margin-bottom: 40px
+  line-height: 1.25
+  @media (max-width: $breakpoint-mobile)
+    font-size: 1.6rem
+
+// ======================
+// Секция: Программы
+// ======================
+
+.programs
+  @extend %section-base
+  &__container
+    display: flex
+    gap: 50px
+    align-items: center
+    @media (max-width: $breakpoint-mobile)
+      flex-direction: column
+  &__text
+    flex: 1
+  &__title
+    @extend %section-title
+    text-align: left
+    @media (max-width: $breakpoint-mobile)
+      text-align: center
+  &__list
+    list-style: none
+    margin-bottom: 30px
+    .programs__item
+      margin-bottom: 14px
+      padding-left: 26px
+      position: relative
+      color: $color-text-secondary
+      &:before
+        content: "●"
+        position: absolute
+        left: 0
+        color: $color-accent
+        font-size: 1.4rem
+        line-height: 1
+  &__btn
+    @extend .btn
+  &__image
+    flex: 0 0 500px
+    @media (max-width: $breakpoint-mobile)
+      flex: 0 0 100%
+    img
+      width: 800px
+      height: 475px
+      border-radius: 12px
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08)
+
+// ======================
+// Секция: Приветствие
+// ======================
+
+.welcome
+  @extend %section-base
+  &__title
+    @extend %section-title
+  &__content
+    display: flex
+    gap: 50px
+    justify-content: center
+    @media (max-width: $breakpoint-mobile)
+      flex-direction: column
+      align-items: center
+  &__photo
+    width: 350px
+    height: 300px
+    border-radius: 12px
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1)
+    @media (max-width: $breakpoint-mobile)
+      width: 100%
+      max-width: 260px
+  &__text
+    max-width: 680px
+    padding: 30px
+    background: $color-bg-section
+    border-radius: 16px
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05)
+    p
+      margin-bottom: 16px
+      &:last-child
+        margin-bottom: 0
+  &__greeting
+    font-family: $font-heading
+    font-size: 1.5rem
+    font-weight: 700
+    color: $color-accent
+    margin-bottom: 16px
+
+// ======================
+// Секция: История
+// ======================
+
+.history
+  @extend %section-base
+  &__title
+    @extend %section-title
+  &__content
+    display: flex
+    gap: 50px
+    justify-content: center
+    @media (max-width: $breakpoint-mobile)
+      flex-direction: column
+  &__text
+    max-width: 680px
+    padding: 40px
+    background: $color-bg-section
+    border-radius: 16px
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05)
+    p
+      margin-bottom: 16px
+      &:last-child
+        margin-bottom: 0
+  &__image
+    width: 450px
+    max-width: 680px
+    height: auto
+    border-radius: 12px
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1)
+
+// ======================
+// Секция: Выпускники
+// ======================
+
+.achievements
+  @extend %section-base
+  &__title
+    @extend %section-title
+  &__content
+    display: flex
+    justify-content: center
+    @media (max-width: $breakpoint-mobile)
+      flex-direction: column
+      align-items: center
+  &__item
+    display: flex
+    gap: 24px
+    align-items: flex-start
+    max-width: 600px
+    @media (max-width: $breakpoint-mobile)
+      flex-direction: column
+      text-align: center
+  &__photo
+    width: 650px
+    height:340px
+    border-radius: 10px
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08)
+    @media (max-width: $breakpoint-mobile)
+      width: 100%
+      max-width: 160px
+  &__text
+    flex: 1
+    padding: 15px
+    background: $color-bg-section
+    border-radius: 16px
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05)
+    font-size: 1.07rem
+    line-height: 1.7
+
+// ======================
+// Секция: Контакты
+// ======================
+
+.contacts
+  @extend %section-base
+  &__title
+    @extend %section-title
+  &__content
+    display: flex
+    gap: 50px
+    justify-content: center
+    @media (max-width: $breakpoint-mobile)
+      flex-direction: column
+  &__info
+    max-width: 500px
+    padding: 30px
+    background: $color-bg-section
+    border-radius: 16px
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05)
+    p
+      margin-bottom: 14px
+      strong
+        color: $color-primary
+    ul
+      list-style: none
+      padding-left: 0
+      margin: 16px 0
+      li
+        margin-bottom: 10px
+        padding-left: 26px
+        position: relative
+        &:before
+          content: "●"
+          position: absolute
+          left: 0
+          color: $color-accent
+          font-size: 1.4rem
+  &__map
+    flex: 0 0 500px
+    @media (max-width: $breakpoint-mobile)
+      flex: 0 0 100%
+    img
+      width: 100%
+      height: auto
+      border-radius: 12px
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1)
+
+// ======================
+// Footer (исправлено — логотип цветной)
+// ======================
+
+.footer
+  padding: 60px 0 30px
+  background: #2A527B  // ← тот же цвет, что и заголовки (голубой)
+  color: white
+  &__container
+    display: flex
+    justify-content: space-between
+    align-items: center
+    max-width: 1175px
+    margin: 0 auto
+    padding: 0 28px
+    @media (max-width: $breakpoint-mobile)
+      flex-direction: column
+      gap: 24px
+  &__logo
+    display: flex
+    align-items: center
+    gap: 14px
+    img
+      height: 36px
+      // Убран filter — теперь логотип цветной, как в шапке
+    &-school-name
+      font-family: $font-heading
+      font-weight: 700
+      font-size: 1.15rem
+      color: white  // ← текст тоже белый, чтобы контрастировал с фоном
+  &__contact
+    display: flex
+    align-items: center
+    gap: 12px
+    img
+      width: 20px
+      height: 20px
+      opacity: 0.9
+    &-phone
+      color: white
+      text-decoration: none
+      font-weight: 600
+      &:hover
+        color: $color-accent
+  &__btn
+    .btn
+      background-color: $color-accent
+      &:hover
+        background-color: darken($color-accent, 10%)
+  &__copyright
+    color: rgba(255,255,255,0.8)
+    font-size: 0.95rem
+    text-align: center
+    width: 100%
+    margin-top: 24px
+    @media (min-width: $breakpoint-mobile + 1)
+      width: auto
+      margin-top: 0
+
+// ======================
+// Секции: Родителям / Учителям
+// ======================
+
+.parents-info,
+.teachers-info
+  @extend %section-base
+
+.parents-info__title,
+.teachers-info__title
+  @extend %section-title
+
+.parents-info__content,
+.teachers-info__content
+  display: flex
+  gap: 50px
+  align-items: center
+  @media (max-width: $breakpoint-mobile)
+    flex-direction: column
+
+.parents-info__text,
+.teachers-info__text
+  max-width: 680px
+  padding: 30px
+  background: $color-bg-section
+  border-radius: 16px
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05)
+  p
+    margin-bottom: 16px
+    &:last-child
+      margin-bottom: 24px
+
+.parents-info__list,
+.teachers-info__list
+  list-style: none
+  margin: 20px 0
+  li
+    margin-bottom: 10px
+    padding-left: 26px
+    position: relative
+    &:before
+      content: "●"
+      position: absolute
+      left: 0
+      color: $color-accent
+      font-size: 1.4rem
+
+.parents-info__image,
+.teachers-info__image
+  flex: 0 0 450px
+  @media (max-width: $breakpoint-mobile)
+    flex: 0 0 100%
+  img
+    width: 100%
+    height: auto
+    border-radius: 12px
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08)
+
+.parents-info__btn,
+.teachers-info__btn
+  @extend .btn
+
+// ======================
+// Активный пункт меню (для навигации)
+// ======================
+
+.header__menu-link--active
+  color: $color-accent
+  font-weight: 700
+  position: relative
+  &:after
+    content: ''
+    position: absolute
+    bottom: -4px
+    left: 0
+    width: 100%
+    height: 2px
+    background: $color-accent
